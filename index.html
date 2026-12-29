@@ -91,9 +91,6 @@ nav a{border-radius:12px}
 .rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.rate button{min-height:72px;font-size:20px;border-radius:16px;padding:8px 14px;display:flex;align-items:center;justify-content:center;gap:12px}.rate svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}.rate [data-rate=g]{color:var(--ok)}.rate [data-rate=m]{color:light-dark(#8a5a00,#eab95a)}.rate [data-rate=b]{color:var(--bad)}.rate [aria-pressed=true]{color:#fff}.rate [data-rate=g][aria-pressed=true]{background:#1b6b3a;border-color:#1b6b3a}.rate [data-rate=m][aria-pressed=true]{background:#8a5a00;border-color:#8a5a00}.rate [data-rate=b][aria-pressed=true]{background:#a8231c;border-color:#a8231c}
 .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.foot .go{min-height:56px;padding-inline:28px;font-size:19px}#ctl{gap:6px}.ico{border-color:transparent;background:none}.ico:hover{border-color:var(--line)}
 .top{display:flex;gap:14px;align-items:center;color:var(--soft);font-weight:500}.prog{flex:1;height:6px;border-radius:6px;overflow:hidden;background:var(--line)}.prog i{background:var(--btn);border-radius:6px}
-.new{display:grid;gap:26px;background:var(--band);color:var(--onb);border-radius:20px;padding:clamp(20px,3vw,36px)}.new h2{font-size:clamp(28px,3.4vw,40px)}.new .chips button{border-color:color-mix(in oklab,var(--onb) 35%,transparent)}.new .chips [aria-pressed=true]{background:var(--onb);color:var(--c);border-color:var(--onb)}.new .go{min-height:58px;padding-inline:30px;font-size:20px}
-.new .chips [aria-pressed=true]{color:light-dark(var(--c),#241d12)}
-.cards [aria-pressed=true]{border-color:var(--btn);box-shadow:0 0 0 2px var(--btn)}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;background:var(--f)}
 #err td,#err th{text-align:center}#err td:first-child,#err th:first-child{text-align:left}#err .up{color:var(--ok);font-weight:600}
 [data-run] header{display:none}[data-run] body{display:block}[data-run] .ask{min-height:100dvh;padding-bottom:0;grid-template-rows:auto 1fr auto auto;max-width:980px;gap:22px}.mid{display:grid;gap:26px;align-content:center;padding-block:10px}.dock{position:sticky;bottom:0;background:var(--bg);padding-block:12px 16px;display:grid;gap:10px;border-top:1px solid var(--line);margin-top:auto}
@@ -105,7 +102,12 @@ nav a{border-radius:12px}
 .dc{width:56px;padding-block:4px!important;text-align:right}.del{margin-left:auto;color:var(--soft)}.del:hover,.del[data-sure]{color:var(--bad)}.ico.del .tip{left:auto;right:calc(100% + 6px);top:50%;bottom:auto;transform:translateY(-50%)}#studs td:not(.dc),#log tr:not(.det) td:not(.dc){vertical-align:middle}
 @media(hover:none){.ico.del{min-width:56px;padding:4px}.ico.del:not([data-sure]) .tip{position:static;transform:none}.ico.del[data-sure] .tip{position:absolute;right:0;top:auto;bottom:0;transform:none;background:var(--bad);color:var(--bg);padding:10px 14px}}
 @media(max-width:700px){#studs th:nth-child(2),#studs td:nth-child(2),#studs th:nth-child(4),#studs td:nth-child(4){display:none}#studs button.link{white-space:normal}}
-[data-ui=de] .tv{display:none!important}[data-ui=de] h2 .bi,[data-ui=de] h3 .bi{display:inline}.nb{min-height:84px}#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 10px 8px 20px;display:flex;gap:14px;align-items:center;z-index:9;max-width:calc(100vw - 24px)}#toast button{background:none;color:inherit;border-color:color-mix(in oklab,var(--bg) 45%,transparent)}
+[data-ui=de] .tv{display:none!important}[data-ui=de] h2 .bi,[data-ui=de] h3 .bi{display:inline}.nb{min-height:84px}.wide{max-width:1560px}.big{font-size:clamp(28px,3.2vw,40px)}[data-ui=de] .big .bi{display:inline}[data-ui=de] .cards b{padding-bottom:16px}.cards b{line-height:1.25!important}
+.hero{display:flex;align-items:center;gap:clamp(16px,2.500vw,32px)}.hero svg{width:clamp(110px,16vw,190px);flex:none;border-radius:16px;background:light-dark(color-mix(in oklab,var(--f) 24%,#fff),color-mix(in oklab,var(--f) 34%,#161411))}.hero>div{display:grid;gap:6px}
+.setup{display:grid}.opt{display:grid;grid-template-columns:140px minmax(0,1fr);gap:10px 24px;align-items:start;padding-block:18px;border-top:1px solid var(--line)}.opt h3{font-size:18px;padding-top:12px}.opt form{grid-column:2}.opt form input{max-width:320px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 48px}.setup{border-bottom:1px solid var(--line)}
+.startbar .go{min-height:60px;padding-inline:40px;font-size:20px}
+@media(max-width:700px){.opt{grid-template-columns:minmax(0,1fr)}.opt h3{padding-top:0}.opt form{grid-column:1}.startbar{position:sticky;bottom:0;background:var(--bg);padding-block:12px;z-index:2;border-top:1px solid var(--line)}.startbar .go{width:100%}}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 10px 8px 20px;display:flex;gap:14px;align-items:center;z-index:9;max-width:calc(100vw - 24px)}#toast button{background:none;color:inherit;border-color:color-mix(in oklab,var(--bg) 45%,transparent)}
 @media(max-width:700px){.rate button{min-height:60px;font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
@@ -1658,7 +1660,7 @@ async function genJob(name){busyGen=true;render();let err='';
 Genau 8 fachspezifische Fragen (Motivation, Aufgaben, Fachwissen oder Hygiene/Sicherheit, Arbeitsbedingungen, 4 schwierige Situationen aus dem Alltag) und 10 Wörter. Nur fachlich gesicherte Aussagen. Bei Situationen endet die vietnamesische Übersetzung mit "Bạn làm gì?".`);
     const ls=(a,n)=>(Array.isArray(a)?a:[]).filter(x=>Array.isArray(x)&&str(x[0])).map(x=>Array.from({length:n},(_,i)=>str(x[i]))),q=ls(r?.q,4),w=ls(r?.w,2);
     if(q.length<3)throw{};
-    const b={id:'x'+uid(),de:str(r.de)||name,vi:str(r.vi)||name,cloth:'#c9d3dc',q:q.map(x=>({x})),w:w.map(x=>({x})),own:true};jobs.put(b);S.beruf=b.id;save()}
+    const b={id:'x'+uid(),de:str(r.de)||name,vi:str(r.vi)||name,cloth:'#c9d3dc',q:q.map(x=>({x})),w:w.map(x=>({x})),own:true};jobs.put(b);S.beruf=b.id;S.step=2;save()}
   catch(e){err=aiErr(e)}
   busyGen=false;render();if(err)note(err)}
 
@@ -1698,7 +1700,7 @@ function render(){const t=tab(),b=job(S.run&&t==='interview'?S.run.beruf:S.beruf
   document.documentElement.toggleAttribute('data-run',t==='interview'&&!!cur());
   app.innerHTML=t==='fragen'?vBank(b):t==='aussprache'?vDrill(b):t==='schueler'?vStud():S.run?(S.run.done?vReport(S.run):vRun(S.run)):vHome();
   if(S.ui!=='both')app.querySelectorAll('button.link').forEach(b=>{if(!b.children.length)b.textContent=two(b.textContent)});
-  const vk=[t,S.run?.id,S.run?.i,S.run?.done,S.drill?.i].join();if(vk!==vkey){vkey=vk;app.classList.remove('fade');void app.offsetWidth;app.classList.add('fade')}
+  const vk=[t,S.step,S.run?.id,S.run?.i,S.run?.done,S.drill?.i].join();if(vk!==vkey){vkey=vk;app.classList.remove('fade');void app.offsetWidth;app.classList.add('fade')}
   if(!cur()||t!=='interview')app.insertAdjacentHTML('afterbegin',(t==='interview'?'':pendBar())+bkBar());patch();micShow();if(t==='fragen')filter()}
 const pendBar=()=>{const r=pend();return r?`<div class="w"><div class="bar"><p><b>${r.done?'Ein Gespräch ist nicht gespeichert':'Ein Gespräch läuft noch'}</b>, ${r.stud?esc(sname(r.stud))+', ':''}${r.done?when(r.at):`Frage ${r.i+1}/${r.items.length}`}.</p><button data-act="resume">${r.done?bi('Ansehen','Xem và lưu'):bi('Weiter','Tiếp tục')}</button></div></div>`:''};
 /* Undo instead of asking twice */
@@ -1708,23 +1710,29 @@ $('#toast').addEventListener('click',e=>{if(e.target.closest('button')){$('#toas
 const drop=(t,l,more)=>{const c=l.map(([s,id])=>[s,s.get(id)]).filter(x=>x[1]);c.forEach(([s,x])=>s.del(x.id));toast(t,()=>{c.forEach(([s,x])=>s.put(x));more?.()})};
 
 const genForm=()=>`<form id="gen" data-ai class="fields"><label>${bi('Anderer Beruf?','Gõ tên nghề, Claude sẽ soạn bộ câu hỏi')}<input id="genname" maxlength="80" placeholder="Zum Beispiel: Friseur, Tischler, Bankkaufmann" autocomplete="off"></label><button ${busyGen?'disabled':''}>${busyGen?bi('Wird erstellt …','Đang soạn, chờ một chút'):bi('Fragen erstellen','Tạo bộ câu hỏi')}</button></form><p id="note" class="err" role="status"></p>`;
-const card=x=>`<button data-open="${esc(x.id)}" aria-pressed="${x.id===S.beruf}" style="--f:${colOf(x)}">${propCard(x.id)}<b lang="de">${esc(jn(x))}</b><span class="tv">${esc(x.vi)}</span></button>`;
+const card=x=>`<button data-open="${esc(x.id)}" style="--f:${colOf(x)}">${propCard(x.id)}<b lang="de">${esc(jn(x))}</b><span class="tv">${esc(x.vi)}</span></button>`;
 const bn=s=>job(s.beruf).id===s.beruf?jn(job(s.beruf)):s.de;
 const hwBox=s=>`<label class="chk"><input type="checkbox" data-hw="${esc(s.id)}"${s.hw?' checked':''} aria-label="Hausaufgabe Gespräch ${sNo(s)} gemacht"><span>${s.hw?'Gemacht':'Offen'}</span></label>`;
 function recap(){const s=lastS();if(!s)return '';const e=Object.entries(cnt(s)).sort((a,b)=>b[1]-a[1]).slice(0,3),pw=[...new Set(s.items.flatMap(x=>words(x.pron)))],w=weakOf(s);
   return `<section class="stack"><h2>${bi('Beim letzten Mal','Buổi '+sNo(s)+', '+when(s.at))}</h2><p class="soft">${`Gespräch ${sNo(s)}, ${when(s.at)}, ${esc(bn(s))}`}</p><div class="cols"><div><h3>${bi('Fehler','Lỗi cũ')}</h3>${e.length||pw.length?`<ul>${e.map(x=>`<li>${errName(x[0])[1]}: ${x[1]}</li>`).join('')}${pw.length?`<li>Aussprache: <span lang="de">${esc(pw.join(', '))}</span></li>`:''}</ul>`:s.c?.minus?.trim()?`<p style="white-space:pre-line">${esc(noVi(s.c.minus))}</p>`:'<p class="soft">Keine Fehler notiert.</p>'}</div>
 <div><h3>${bi('Hausaufgabe','Bài về nhà')}</h3>${s.c?.next?.trim()?`<p style="white-space:pre-line">${esc(noVi(s.c.next))}</p>${hwBox(s)}`:'<p class="soft">Keine Hausaufgabe.</p>'}</div>
 <div><h3>${bi('Noch einmal fragen','Câu cần hỏi lại, đã có sẵn trong buổi này')}</h3>${w.length?`<ul>${w.map(x=>`<li><span lang="de">${esc(x.q)}</span><span class="soft tv"><br>${esc(x.vi)}</span>${errTxt(x)?`<br><span class="err">Fehler: ${esc(errTxt(x))}</span>`:''}</li>`).join('')}</ul>`:'<p class="soft">Keine.</p>'}</div></div></section>`}
-function vHome(){const b=job(S.beruf),n=S.stud?sessions.all().filter(s=>s.stud===S.stud).length+1:0,l=studList();
-  return `<div class="w main"><section class="new"><h2>${S.stud?`${esc(sname(S.stud))}, Gespräch ${n}`:bi('Neues Interview','Buổi phỏng vấn mới')}</h2>
-<div class="chips" role="group" aria-label="Schüler">${l.map(s=>`<button data-st="${esc(s.id)}" aria-pressed="${s.id===S.stud}">${esc(s.name)}</button>`).join('')}<button data-act="newstud">+ ${bi('Neu','Thêm học viên')}</button></div>
-<div class="row"><button class="go" data-act="start">${bi('Interview starten','Bắt đầu phỏng vấn')}</button><p><b lang="de">${esc(jn(b))}</b>, ${S.n} Fragen${place()?', '+esc(place()[0]):''}</p></div></section>
-${recap()}
-<details><summary>Einstellungen<span class="tv">Độ dài, nơi tuyển, trình độ, Sie hoặc du</span></summary><div class="in full"><div class="fields">
-<label>${bi('Länge','Độ dài')}<select id="n">${[[5,'5 Fragen, ca. 10 Min.'],[10,'10 Fragen, ca. 20 Min.'],[12,'12 Fragen, ca. 25 Min.']].map(x=>opt(x[0],x[1],S.n)).join('')}</select></label>
-${PLACES[b.id]?`<label>${bi('Betrieb','Nơi tuyển')}<select id="place">${PLACES[b.id].map((x,i)=>opt(i,x[0]+' ('+x[1]+')',S.place[b.id]??0)).join('')}</select></label>`:''}<label>${bi('Niveau','Trình độ')}<select id="level">${['A2','B1','B2'].map(x=>opt(x,x,S.level)).join('')}</select></label>
-<label>${bi('Anrede','Xưng hô')}<select id="du">${opt('0','Sie (trang trọng)',+S.du)}${opt(1,'du (thân mật)',+S.du)}</select></label></div></div></details>
-<section class="stack"><h2>${bi('Beruf','Đổi ngành')}</h2><div class="cards">${[...MAIN.map(job),...jobs.all().map(x=>job(x.id)),...BERUFE.filter(x=>!MAIN.includes(x.id))].map(card).join('')}</div></section>${genForm()}</div>`}
+/* Two steps: choose the field, then student and details, then start */
+function vHome(){return S.step===2?vSetup():vPick()}
+const cards=l=>`<div class="cards">${l.map(card).join('')}</div>`;
+function vPick(){return `<div class="w main wide"><section class="stack"><p class="soft">Schritt 1 von 2${S.stud?', '+esc(sname(S.stud)):''}</p><h1 class="big">${bi('Welcher Beruf?','Chọn ngành phỏng vấn')}</h1></section>
+${cards([...MAIN.map(job),...jobs.all().map(x=>job(x.id))])}
+<section class="stack"><h2>${bi('Weitere Berufe','Ngành khác')}</h2>${cards(BERUFE.filter(x=>!MAIN.includes(x.id)))}</section>${genForm()}</div>`}
+const pick=(label,k,l,c)=>`<div class="opt" role="group" aria-label="${label}"><h3>${label}</h3><div class="chips">${l.map(x=>`<button data-set="${k}" data-v="${esc(x[0])}" aria-pressed="${String(x[0])===String(c)}">${esc(x[1])}</button>`).join('')}</div></div>`;
+function vSetup(){const b=job(S.beruf),l=studList(),n=S.stud?sessions.all().filter(s=>s.stud===S.stud).length+1:0;
+  return `<div class="w main"><div class="stack"><div><button class="link" data-act="step1">‹ Beruf ändern</button></div><p class="soft">Schritt 2 von 2</p>
+<div class="hero" style="--f:${colOf(b)}">${propCard(b.id)}<div><h1 class="big" lang="de">${esc(b.de)}</h1>${S.stud?`<p class="sum">${esc(sname(S.stud))}, Gespräch ${n}</p>`:''}</div></div></div>
+<section class="setup"><div class="opt" role="group" aria-label="Schüler"><h3>Schüler</h3>${l.length>10?`<div class="fields">${studSel('Ohne Namen',1)}</div>`:`<div class="chips"><button data-set="stud" data-v="" aria-pressed="${!S.stud}">Ohne Namen</button>${l.map(s=>`<button data-set="stud" data-v="${esc(s.id)}" aria-pressed="${s.id===S.stud}">${esc(s.name)}</button>`).join('')}<button data-act="qadd" aria-expanded="${!!S.qadd}">+ Neuer Schüler</button></div>`}${S.qadd?`<form id="qs" class="row"><input id="qname" maxlength="300" placeholder="Name" aria-label="Name" autocomplete="off"><button>Anlegen</button></form>`:''}</div>
+${PLACES[b.id]?pick('Betrieb','place',PLACES[b.id].map((x,i)=>[i,x[0]]),S.place[b.id]??0):''}
+${pick('Fragen','n',[[5,'5, ca. 10 Min.'],[10,'10, ca. 20 Min.'],[12,'12, ca. 25 Min.']],S.n)}
+<div class="two">${pick('Niveau','level',['A2','B1','B2'].map(x=>[x,x]),S.level)}${pick('Anrede','du',[[0,'Sie'],[1,'du']],+S.du)}</div></section>
+<div class="startbar"><button class="go" data-act="start">${bi('Interview starten','Bắt đầu phỏng vấn')}</button></div>
+${recap()}</div>`}
 
 const clock=r=>{const s=Math.max(0,(r.end||r.pause||Date.now())-r.at-(r.off||0))/1000|0;return `${s/60|0}:${String(s%60).padStart(2,'0')}`};
 setInterval(()=>{const e=$('#clock');if(!e)return;if(S.run)e.textContent=clock(S.run)},1000);
@@ -1797,7 +1805,7 @@ function vList(l){const no=sessions.all().filter(s=>!stud(s.stud)),R=l.map(s=>({
 const sumLine=a=>{const s=[...a].sort((x,y)=>y.at-x.at)[0];if(!s)return 'Noch kein Gespräch. Starten Sie das erste.';const e=Object.entries(cnt(s)).sort((x,y)=>y[1]-x[1])[0],g=s.items.filter(x=>x.rate==='g').length;return `Gespräch ${sNo(s)}: ${s.items.some(x=>x.rate)?`${g} von ${s.items.length} Antworten gut`:s.items.length+' Fragen, nicht bewertet'}${e?', häufigster Fehler: '+errName(e[0])[1]:''}.`};
 function vStud(){const p=stud(S.stud),l=studList();if(!p&&!S.add&&l.length)return vList(l);
   const s=p||{},a=p?sessions.all().filter(x=>x.stud===p.id):[];
-  return `<div class="w main"><div class="stack">${l.length?'<div><button class="link" data-act="studs">Alle Schüler (tất cả học viên)</button></div>':''}<h2>${p?esc(p.name):l.length?bi('Neuer Schüler','Học viên mới'):bi('Willkommen','Thêm học viên đầu tiên')}</h2>${p?`<p class="sum">${esc(sumLine(a))}</p>`:'<p>Der Name reicht für den Anfang, alles andere hat Zeit.</p>'}${p?`<div class="row"><button class="go" data-act="train">${bi('Interview starten','Phỏng vấn buổi '+(a.length+1))}</button>${a.length?`<button class="link" data-go="interview">Einstellungen: ${esc(bn(lastS()))}, ${S.n} Fragen</button>`:''}</div>`:`<div class="row"><button class="link" data-act="train">Ohne Namen (phỏng vấn thử, không ghi tên)</button></div>`}</div>
+  return `<div class="w main"><div class="stack">${l.length?'<div><button class="link" data-act="studs">Alle Schüler (tất cả học viên)</button></div>':''}<h2>${p?esc(p.name):l.length?bi('Neuer Schüler','Học viên mới'):bi('Willkommen','Thêm học viên đầu tiên')}</h2>${p?`<p class="sum">${esc(sumLine(a))}</p>`:'<p>Der Name reicht für den Anfang, alles andere hat Zeit.</p>'}${p?`<div class="row"><button class="go" data-act="train">${bi('Interview starten','Phỏng vấn buổi '+(a.length+1))}</button>${a.length?`<button class="link" data-go="interview">Einstellungen: ${esc(bn(lastS()))}, ${S.n} Fragen</button>`:''}</div>`:`<div class="row"><button class="link" data-act="train">Ohne Namen starten (phỏng vấn thử, không ghi tên)</button></div>`}</div>
 ${p?`<section><label>${bi('Meine Einschätzung','Đánh giá chung của bạn về học viên, chỉ bạn đọc')}<textarea id="smore" maxlength="8000" placeholder="Stärken, Schwächen, Ziele, Persönlichkeit. Wird automatisch gesichert.">${esc(p.more)}</textarea></label></section>`+recap()+logTable(a)+errTable(a)+pronList(a):''}
 <details${p?'':' open'}><summary>Profil<span class="tv">Hồ sơ, CV, phần tự giới thiệu</span></summary><form id="pf" class="in full"><p class="soft">${T('Claude nutzt das Profil für passende Korrekturen. ','')}Bitte keine Ausweisnummern oder Adressen.</p><div class="fields">${PF.map(f=>`<label>${f[1]}<input id="p-${f[0]}" value="${esc(s[f[0]])}" placeholder="${f[2]||''}" maxlength="300" autocomplete="off"></label>`).join('')}</div><div class="cols">${PA.map(f=>`<label>${f[1]}<textarea id="p-${f[0]}" placeholder="${f[2]||''}" maxlength="6000">${esc(s[f[0]])}</textarea></label>`).join('')}</div>
 ${p?`<section class="stack" data-ai><h3>${bi('Fragen zum Lebenslauf','Câu hỏi dựa trên CV')}</h3>${p.cvq?.length?`<ul>${p.cvq.map(o=>`<li><span lang="de">${esc(o.x[0])}</span> <span class="soft">${esc(o.x[1])}</span></li>`).join('')}</ul><p class="soft">Höchstens 2 davon kommen in jedem Gespräch vor.</p>`:'<p>Lebenslauf einfügen, speichern, dann schreibt Claude 6 Fragen dazu.</p>'}<div class="row"><button type="button" data-act="cvq">${bi('Fragen erstellen','Soạn câu hỏi từ CV')}</button><button type="button" data-act="mkintro">${bi('Selbstvorstellung schreiben','Soạn phần tự giới thiệu từ CV')}</button></div></section>`:''}<div class="row"><button class="go">${bi('Speichern','Lưu học viên')}</button>${p?'<button type="button" class="link" data-act="delstud">Löschen (xóa học viên này)</button>':''}</div><p id="note" role="status"></p></form></details></div>`}
@@ -1861,9 +1869,10 @@ const saveFile=async(filename,data)=>dl&&dl.save({filename,data});
 function delStud(id){const n=sname(id),was=S.stud,l=sessions.all().filter(s=>s.stud===id);if(S.stud===id){S.stud='';S.add=false}save();drop(n+(l.length?' und '+l.length+(l.length===1?' Gespräch':' Gespräche'):'')+' gelöscht.',[...l.map(s=>[sessions,s.id]),[drills,id],[studs,id]],()=>{S.stud=was;save()});const y=scrollY;render();scrollTo(0,was===id?0:y)}
 const ACT={
  newstud(){S.stud='';S.add=true;save();location.hash==='#schueler'?render():location.hash='schueler';$('#p-name')?.focus()}, studs(){S.stud='';S.add=false;save();render();scrollTo(0,0)},
- train(){if(pend())return ACT.resume();S.add=false;const z=histList()[0];if(S.stud&&z&&job(z.beruf).id===z.beruf)S.beruf=z.beruf;if(!S.stud){S.run=null;save();location.hash='interview';return}S.run=null;save();if(z)return ACT.start();location.hash='interview';scrollTo(0,0)}, draft(){draft(S.run)},
+ train(){if(pend())return ACT.resume();S.add=false;const z=histList()[0];if(S.stud&&z&&job(z.beruf).id===z.beruf)S.beruf=z.beruf;S.run=null;S.step=1;save();if(S.stud&&z)return ACT.start();location.hash='interview';scrollTo(0,0)}, draft(){draft(S.run)},
  keep(){const r=S.run;r.saved=true;save();record(r);render();scrollTo(0,0)},
  toss(){const r=S.run;S.run=null;save();drop('Gespräch verworfen.',notes.all().filter(n=>n.nid.startsWith(r.id+'-')).map(n=>[notes,n.id]),()=>{S.run=r;save();location.hash='interview'});S.stud?location.hash='schueler':render();scrollTo(0,0)},
+ step1(){S.step=1;S.qadd=false;save();render();scrollTo(0,0)}, qadd(){S.qadd=!S.qadd;save();const y=scrollY;render();scrollTo(0,y);$('#qname')?.focus({preventScroll:true})},
  resume(){location.hash='interview';render();scrollTo(0,0)},
  back(){const r=S.run;if(!r.i)return;stopAll();r.i--;save();render();scrollTo(0,0)},
  pause(){const r=S.run;stopAll();if(r.pause){r.off=(r.off||0)+Date.now()-r.pause;delete r.pause}else r.pause=Date.now();save();render()},
@@ -1883,7 +1892,7 @@ const ACT={
  mic(){rec?recStop():recStart()},
  async submit(e){e.disabled=true;await recStop();const r=S.run,it=cur();keep($('#ans').value);if(it.ans.trim()&&ai!==null&&it.gans!==it.ans){it.gans=it.ans;queueGrade(r,it)}next()},
  skip(b){ACT.submit(b)},
- home(){if(pend())return;S.run=null;save();location.hash='interview';render();scrollTo(0,0)},
+ home(){if(pend())return;S.run=null;S.step=1;save();location.hash='interview';render();scrollTo(0,0)},
  resum(){S.run.sum='';summary(S.run)},
  pdf(b){savePdf(S.run.id,b)},
  copy(b){const t=text(sesOf(S.run));navigator.clipboard.writeText(t).then(()=>{b.innerHTML=bi('Kopiert','Đã chép')}).catch(()=>{const a=document.createElement('textarea');a.value=t;a.setAttribute('aria-label','Nhận xét');$('.main').prepend(a);a.select()})},
@@ -1894,8 +1903,9 @@ const ACT={
 app.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.act)ACT[d.act](b);
   else if(d.syl)sylShow(d.syl);
-  else if(d.go)location.hash=d.go;
-  else if(d.st){S.stud=d.st;S.add=false;const z=histList()[0];if(z&&tab()==='interview'&&job(z.beruf).id===z.beruf)S.beruf=z.beruf;save();const y=scrollY;render();scrollTo(0,tab()==='interview'?y:0)}
+  else if(d.go){if(d.go==='interview'){const z=lastS();if(z&&job(z.beruf).id===z.beruf)S.beruf=z.beruf;S.step=2;save()}location.hash=d.go}
+  else if(d.st){S.stud=d.st;S.add=false;save();render();scrollTo(0,0)}
+  else if(d.set){const k=d.set,v=d.v;if(k==='place')S.place={...S.place,[S.beruf]:+v};else if(k==='stud'){S.stud=v;S.add=S.qadd=false}else S[k]=k==='level'?v:k==='du'?v==='1':+v;save();const y=scrollY;render();scrollTo(0,y);document.querySelector(`[data-set="${k}"][data-v="${CSS.escape(v)}"]`)?.focus({preventScroll:true})}
   else if(d.rate&&cur()&&tab()==='interview')rateGo(d.rate);
   else if(d.rate||d.tg)tap(d.id,d.rate?'rate':d.tg,d.rate);
   else if(d.re){const s=sessions.get(d.re);if(s)reopen(s)}
@@ -1906,7 +1916,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)
   else if(d.del){if(S.run?.id===d.del){S.run=null;save()}drop('Gespräch gelöscht.',[[sessions,d.del]]);render()}
   else if(d.delq){const k=d.delq,o=k[0]==='o',id=o?k.split(',')[1]:eid(k),old=o?null:edits.get(id);if(o)drop('Frage gelöscht.',[[owns,id]]);else{edits.put({id,del:true});toast('Frage gelöscht.',()=>old?edits.put(old):edits.del(id))}S.pick=S.pick.filter(x=>x!==k);save();const y=scrollY;render();scrollTo(0,y)}
   else if(d.edit)b.closest('.in').querySelector('.mine').innerHTML=qForm('editq',pickQ(d.edit),d.edit);
-  else if(d.open){S.beruf=d.open;save();render();scrollTo({top:0,behavior:'smooth'})}
+  else if(d.open){S.beruf=d.open;S.step=2;save();render();scrollTo(0,0)}
   else if(d.regrade){const r=S.run;queueGrade(r,r.items[d.regrade]);render()}
   else if(d.mine){const q=pickQ(d.mine);if(!q)return;
     const out=b.closest('.in').querySelector('.mine'),p=document.createElement('p');p.className='better';out.replaceChildren(p);
@@ -1920,11 +1930,12 @@ app.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id==='ans')ke
   else if(d.c){S.run.c[d.c]=t.value;save();record(S.run)}});
 app.addEventListener('change',e=>{const t=e.target,d=t.dataset;
   if(d.pick){S.pick=S.pick.filter(x=>x!==d.pick);if(t.checked)S.pick.push(d.pick);save();const z=$('#pickbar');z.innerHTML=pickBar();z.hidden=!S.pick.length;return}
-  if(t.id==='stud'){if(t.value==='+'){ACT.newstud();return}S.stud=t.value;save();render();return}
+  if(t.id==='stud'){if(t.value==='+'){t.value=S.stud;S.qadd=false;return ACT.qadd()}S.stud=t.value;save();render();return}
   if(t.id==='src'){drillNew(t.value);return render()}
   if(t.id==='bjob'){S.beruf=t.value;save();return render()}
   if(d.hw){const s=sessions.get(d.hw);if(s)sessions.put({...s,hw:t.checked});const sp=t.nextElementSibling;if(sp)sp.textContent=t.checked?'Gemacht':'Offen';return}if(t.id==='place'){S.place={...S.place,[S.beruf]:+t.value};save();return}if(t.id==='du')S.du=t.value==='1';if(t.id==='level')S.level=t.value;if(t.id==='n')S.n=+t.value;save()});
 app.addEventListener('submit',e=>{e.preventDefault();const f=e.target.id;
+  if(f==='qs'){const v=$('#qname').value.trim();if(!v)return $('#qname').focus();const s={id:uid(),name:v};studs.put(s);S.stud=s.id;S.qadd=false;save();const y=scrollY;render();scrollTo(0,y);return}
   if(f==='gen'){const v=$('#genname').value.trim();v?genJob(v):note('Bitte zuerst einen Beruf eingeben.')}
   if(f==='addq'||f==='editq'){const F=e.target,g=n=>F.elements[n].value.trim(),k=F.dataset.key,v={q:g('q'),vi:g('vi'),tip:g('tip'),a:g('a')};if(!v.q)return note('Bitte zuerst die Frage eingeben.');
     if(!k)owns.put({id:uid(),job:F.elements.all.checked?'':S.beruf,...v});else if(k[0]==='o'){const o=owns.get(k.split(',')[1]);owns.put({...o,...v})}else edits.put({id:eid(k),...v});const y=scrollY;render();scrollTo(0,y)}
@@ -1941,10 +1952,11 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.classList?.contains
   const k=KEY[e.key.length===1?e.key.toLowerCase():e.key],id=nid(S.run,it);if(S.run.pause){if(k==='pause'||e.key===' '){e.preventDefault();ACT.pause()}return}
   const i='1234567890'.indexOf(e.key);if(i>=0){if(S.hide&&i>2)return;if(i<3)rateGo(RATE[i][0]);else if(i===9)tap(id,'good');else if(LIVE[i-3])tap(id,'e'+LIVE[i-3][0]);return}
   if(!k)return;e.preventDefault();if('tip nach note'.split(' ').includes(k)){if(k==='note'){const t=$('.nb');return t?.focus()}return ACT.fold(k)}const b=$(`[data-act=${k}]`);if(b&&!b.disabled&&!b.hidden)ACT[k](b)});
+$('#nav').addEventListener('click',e=>{if(e.target.closest('a')?.hash==='#interview'){S.step=1;S.qadd=false;save();if(tab()==='interview'&&!S.run){render();scrollTo(0,0)}}});
 addEventListener('hashchange',()=>{stopAll();render();scrollTo(0,0)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)recEnd()});
 
-function boot(d){const o=d?.S||LS.get('state',null);if(o)S={...S,...o};if(S.run&&S.run.saved===undefined)S.run.saved=!!S.run.done;S.run?.items.forEach(x=>{if(x.st==='wait'){x.st='err';x.err='Die Korrektur wurde unterbrochen.'}});if(S.run?.sum==='wait'){S.run.sum='err';S.run.sumErr='Der Kommentar wurde unterbrochen.'}if(S.beruf&&!job(S.beruf))S.beruf='pflege';if(S.uiv!==2){S.ui='de';S.uiv=2}look();render();
+function boot(d){const o=d?.S||LS.get('state',null);if(o)S={...S,...o};if(S.run&&S.run.saved===undefined)S.run.saved=!!S.run.done;S.run?.items.forEach(x=>{if(x.st==='wait'){x.st='err';x.err='Die Korrektur wurde unterbrochen.'}});if(S.run?.sum==='wait'){S.run.sum='err';S.run.sumErr='Der Kommentar wurde unterbrochen.'}if(S.beruf&&!job(S.beruf))S.beruf='pflege';S.step=1;S.qadd=false;if(S.uiv!==2){S.ui='de';S.uiv=2}look();render();
   if(SITE){if(sessions.all().length||studs.all().length)navigator.storage?.persist?.().catch(()=>{});if(canAuto)idb('get').then(async x=>{if(!x)return;fh=x;fhOk=await x.queryPermission({mode:'readwrite'})==='granted';look();if(!typing()&&!cur())render()}).catch(()=>{})}}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(boot):boot(hot?.data);
 }
