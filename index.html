@@ -524,23 +524,6 @@ const DU={
 "Was war dabei schwierig für Sie?":"Was war dabei schwierig für dich?",
 "Und was machen Sie, wenn das nicht funktioniert?":"Und was machst du, wenn das nicht funktioniert?"
 };
-// Kinds of employer per trade: [label, Vietnamese, phrase after "arbeiten"]
-const PLACES={
-pflege:[['Pflegeheim','Viện dưỡng lão','in einem Pflegeheim'],['Krankenhaus','Bệnh viện','in einem Krankenhaus'],['Ambulanter Pflegedienst','Chăm sóc tại nhà','in einem ambulanten Pflegedienst']],
-zfa:[['Zahnarztpraxis','Phòng nha','in einer Zahnarztpraxis'],['Kieferorthopädie','Chỉnh nha','in einer kieferorthopädischen Praxis'],['Zahnklinik','Bệnh viện răng','in einer Zahnklinik']],
-mfa:[['Hausarztpraxis','Bác sĩ gia đình','in einer Hausarztpraxis'],['Kinderarztpraxis','Phòng khám nhi','in einer Kinderarztpraxis'],['Krankenhaus','Bệnh viện','in einem Krankenhaus']],
-gastro:[['Restaurant','Nhà hàng','in einem Restaurant'],['Hotelrestaurant','Nhà hàng khách sạn','in einem Hotelrestaurant'],['Café','Quán cà phê','in einem Café']],
-hotel:[['Stadthotel','Khách sạn thành phố','in einem Stadthotel'],['Ferienhotel','Khách sạn nghỉ dưỡng','in einem Ferienhotel'],['Kleines Familienhotel','Khách sạn gia đình nhỏ','in einem kleinen Familienhotel']],
-einzel:[['Supermarkt','Siêu thị','in einem Supermarkt'],['Modegeschäft','Cửa hàng thời trang','in einem Modegeschäft'],['Drogerie','Cửa hàng hóa mỹ phẩm','in einer Drogerie'],['Baumarkt','Siêu thị vật liệu','in einem Baumarkt']],
-garten:[['Garten- und Landschaftsbau','Cảnh quan','im Garten- und Landschaftsbau'],['Gärtnerei','Vườn ươm hoa','in einer Gärtnerei'],['Baumschule','Vườn ươm cây','in einer Baumschule'],['Gemüsebau','Trồng rau','im Gemüsebau']],
-fleisch:[['Handwerksmetzgerei','Tiệm thịt thủ công','in einer Handwerksmetzgerei'],['Fleischtheke im Supermarkt','Quầy thịt siêu thị','an der Fleischtheke im Supermarkt'],['Fleischbetrieb','Xưởng chế biến thịt','in einem Fleischbetrieb']],
-koch:[['Restaurant','Nhà hàng','in einem Restaurant'],['Hotelküche','Bếp khách sạn','in einer Hotelküche'],['Kantine','Bếp ăn tập thể','in einer Kantine'],['Krankenhausküche','Bếp bệnh viện','in einer Krankenhausküche']],
-baeck:[['Handwerksbäckerei','Tiệm bánh thủ công','in einer Handwerksbäckerei'],['Großbäckerei','Xưởng bánh lớn','in einer Großbäckerei']],
-it:[['IT-Dienstleister','Công ty dịch vụ IT','bei einem IT-Dienstleister'],['Softwarefirma','Công ty phần mềm','in einer Softwarefirma'],['IT-Abteilung','Phòng IT của công ty','in der IT-Abteilung eines Unternehmens']],
-kfz:[['Freie Werkstatt','Xưởng tư nhân','in einer freien Werkstatt'],['Autohaus','Đại lý xe','in einem Autohaus']],
-elektro:[['Handwerksbetrieb','Công ty thủ công','in einem Handwerksbetrieb'],['Industriebetrieb','Nhà máy','in einem Industriebetrieb']],
-shk:[['Handwerksbetrieb','Công ty thủ công','in einem Handwerksbetrieb'],['Großer Installationsbetrieb','Công ty lắp đặt lớn','in einem großen Installationsbetrieb']],
-lager:[['Versandlager','Kho gửi hàng','in einem Versandlager'],['Spedition','Công ty vận tải','bei einer Spedition'],['Produktionslager','Kho nhà máy','in einem Produktionslager']]};
 /* Easier version of each built-in question */
 const EASY={
 "Erzählen Sie bitte etwas über sich.": "Wie heißen Sie? Woher kommen Sie? Was haben Sie bisher gemacht?",
@@ -1712,7 +1695,7 @@ const ERR=[['v','Verbposition','Động từ sai vị trí','gram',['Achten Sie 
 const errAt=k=>ERR.find(e=>e[0]===k), OLD=['a'], LIVE=ERR.filter(e=>!OLD.includes(e[0])), NUM=[...LIVE.filter(e=>e[0]!=='z'),errAt('z')];
 const noVi=t=>S.ui!=='de'?t:String(t||'').split(/\n\s*\n/).map(b=>{const l=b.split('\n'),v=x=>/[ăâđêôơưàảãạằẳẵặấầẩẫậèẻẽẹếềểễệìỉĩịòỏõọốồổỗộớờởỡợùủũụứừửữựỳỷỹỵáéíóúý]/i.test(x);return v(l[0])?b:l.filter(x=>!v(x)).join('\n')}).join('\n\n');
 const errName=k=>ERR.find(e=>e[0]===k);
-let S={beruf:'pflege',level:'B1',n:10,run:null,hide:false,op:{},find:'',stud:'',pick:[],sel:[],selk:'',look:'light',ui:'de',uiv:0,fs:1,place:{},du:false,duc:{},color:'#e4d5bb'};
+let S={beruf:'pflege',level:'B1',n:10,run:null,hide:false,op:{},find:'',stud:'',pick:[],sel:[],selk:'',look:'light',ui:'de',uiv:0,fs:1,du:false,duc:{},color:'#e4d5bb'};
 const save=()=>LS.set('state',S);
 
 /* ---------- Look ---------- */
@@ -1817,16 +1800,16 @@ const putApps=(p,l)=>studs.put({...(stud(p.id)||p),apps:l});
 const appOf=s=>{const l=appsOf(stud(s.stud)).filter(a=>a.beruf===s.beruf);return (s.app?l.find(a=>a.id===s.app):l[0])||null};
 const appsNow=()=>appsOf(stud(S.stud)).filter(a=>a.beruf&&job(a.beruf).id===a.beruf);
 /* The application the next session belongs to; none yet when a new one was chosen */
-function curApp(b=S.beruf){const l=appsNow().filter(a=>a.beruf===b);if(S.app==='+'){const p=place(b)?.[0]||'';return l.find(a=>!a.place||!p||a.place===p)||null}
+function curApp(b=S.beruf){const l=appsNow().filter(a=>a.beruf===b);if(S.app==='+')return l[0]||null
   if(l.length<2)return l[0]||null;const z=sesP(S.stud).map(appOf).find(a=>a&&l.some(x=>x.id===a.id));return l.find(a=>a.id===S.app)||l.find(a=>a.id===z?.id)||l[0]}
-const useApp=a=>{S.app=a.id;S.beruf=a.beruf;const i=(PLACES[a.beruf]||[]).findIndex(x=>x[0]===a.place);if(i>=0)S.place={...S.place,[a.beruf]:i}};
+const useApp=a=>{S.app=a.id;S.beruf=a.beruf};
 const goApp=()=>{const l=S.stud?appsNow():[];S.app='';S.step=1;if(l.length===1){useApp(l[0]);S.step=2}};
 /* A saved session gets its application, a new one is written down only now */
 function settle(r){const p=stud(r.stud);if(!p){r.app='';return}const l=appsOf(p),f=l.filter(a=>a.beruf===r.beruf);if(f.some(a=>a.id===r.app))return;
   let a=f.find(a=>!r.place||!a.place||a.place===r.place)||(r.appNew?null:f[0]);
   if(!a){const b=l.find(a=>!a.beruf);a={...(b||{id:uid(),firm:'',why:'',date:''}),beruf:r.beruf,de:job(r.beruf).de,place:r.place||''};putApps(p,b?l.map(x=>x===b?a:x):[...l,a])}
   else if(!a.place&&r.place)putApps(p,l.map(x=>x===a?{...a,place:r.place}:x));r.app=a.id}
-const dmy=d=>/^\d{4}-\d\d-\d\d$/.test(d||'')?when(new Date(d+'T12:00').getTime()):'', appJ=a=>a.beruf?bn(a):'Beruf noch offen', appAt=a=>[a.firm,a.place].filter(Boolean).join(', ');
+const dmy=d=>/^\d{4}-\d\d-\d\d$/.test(d||'')?when(new Date(d+'T12:00').getTime()):'', appJ=a=>a.beruf?bn(a):'Beruf noch offen', appAt=a=>a.firm||'';
 const appL=(a,l)=>appJ(a)+(l.filter(x=>x.beruf===a.beruf).length>1?', '+(a.firm||a.place||'ohne Betrieb'):'');
 /* Trash: deleted people, applications and sessions stay 30 days */
 const heads=()=>bin.all().filter(x=>x.id===x.g).sort((a,b)=>b.at-a.at), parts=g=>bin.all().filter(x=>x.g===g&&x.id!==g), rmG=g=>{parts(g).forEach(x=>bin.del(x.id));bin.del(g)};
@@ -1871,15 +1854,15 @@ const easyOf=(r,it)=>{let e=it.easy||EASY[it.sie]||'';if(e&&r.du&&!it.easy){DUV.
 const keysOf=it=>it.keys||[...new Set((it.a||'').split(/(?<=[.!?:…])\s+/).flatMap(s=>s.split(/\s+/).slice(1)).map(w=>w.replace(/[^\p{L}-]/gu,'')).filter(w=>/^\p{Lu}\p{Ll}{3,}/u.test(w)&&!/^(Ihnen|Ihre?[nmrs]?|Deutschland)$/.test(w)))].slice(0,7).join(', ');
 const lastS=()=>S.stud?histList()[0]:null, weakOf=s=>(s?.items||[]).filter(x=>x.again).slice(0,3);
 /* General questions follow the person, trade questions the field, motivation and workplace the application */
-const cls=x=>{const t=x.sie||x.q;if(/^Warum möchten Sie gerade .* arbeiten\?$|^Was ist bei der Arbeit .* besonders wichtig\?$/.test(t))return 'a';const i=COMMON.findIndex((c,i)=>c.q[0]===t||ed('c,'+i,c.q)?.[0]===t);if(i>=0)return COMMON[i].k==='motiv'?'a':'g';return (stud(S.stud)?.cvq||[]).some(o=>o.x[0]===t)||owns.all().some(o=>!o.job&&own(o)[0]===t)?'g':'f'};
+const cls=x=>{const t=x.sie||x.q;if(isPl(t))return 'a';const i=COMMON.findIndex((c,i)=>c.q[0]===t||ed('c,'+i,c.q)?.[0]===t);if(i>=0)return COMMON[i].k==='motiv'?'a':'g';return (stud(S.stud)?.cvq||[]).some(o=>o.x[0]===t)||owns.all().some(o=>!o.job&&own(o)[0]===t)?'g':'f'};
 function weakNow(){if(!S.stud)return [];const l=histList(),A=curApp(),src={g:l[0],f:l.find(s=>s.beruf===S.beruf),a:A&&l.find(s=>appOf(s)?.id===A.id)},seen=new Set;
-  return l.filter(s=>Object.values(src).includes(s)).flatMap(s=>s.items.filter(x=>x.again&&src[cls(x)]===s)).filter(x=>{const t=x.sie||x.q;return !seen.has(t)&&seen.add(t)}).slice(0,3)}
-function plan(b,n){const c=n<8?[1,0,0,1,1]:n<12?[1,1,1,2,2]:[1,1,2,3,2],f=fach(b),sit=f.filter(isSit),oth=f.filter(q=>!isSit(q)),cv=(stud(S.stud)?.cvq||[]).map(o=>o.x);
+  return l.filter(s=>Object.values(src).includes(s)).flatMap(s=>s.items.filter(x=>x.again&&src[cls(x)]===s)).filter(x=>{const t=x.sie||x.q;return !isPl(t)&&!seen.has(t)&&seen.add(t)}).slice(0,3)}
+function plan(b,n){const c=n<8?[1,0,0,1,1]:n<12?[1,1,1,3,2]:[1,1,2,4,2],f=fach(b),sit=f.filter(isSit),oth=f.filter(q=>!isSit(q)),cv=(stud(S.stud)?.cvq||[]).map(o=>o.x);
   const per=pickN(cv,Math.min(2,c[2]));
-  const my=stud(S.stud)?.intro;return [...pickN(kind('start'),1).map(q=>my?[q[0],q[1],q[2],my]:q),...pickN(kind('motiv'),c[0]),...(n<8?[]:pickN(placeQ(),1)),...pickN(kind('visum'),c[1]),...per,...pickN(kind('person'),c[2]-per.length),...pickN(oth,c[3]),...pickN(sit,c[4]),...pickN(kind('end'),1)].map(mk)}
+  const my=stud(S.stud)?.intro;return [...pickN(kind('start'),1).map(q=>my?[q[0],q[1],q[2],my]:q),...pickN(kind('motiv'),c[0]),...pickN(kind('visum'),c[1]),...per,...pickN(kind('person'),c[2]-per.length),...pickN(oth,c[3]),...pickN(sit,c[4]),...pickN(kind('end'),1)].map(mk)}
 function planAll(b,n){const l=plan(b,n);weakNow().forEach((w,k)=>{const q=w.sie||w.q;if(l.some(x=>x.q===q))return;const at=l.length-2-k;if(at>1)l[at]=redoItem(w)});return l}
-const place=(id=S.beruf)=>{const l=PLACES[id];return l&&l[S.place[id]??0]};
-const placeQ=()=>{const p=place();return p?[[`Warum möchten Sie gerade ${p[2]} arbeiten?`,`Vì sao bạn muốn làm đúng ở nơi này (${p[1].toLowerCase()})?`,'Nêu điều riêng của loại nơi làm việc này, không chỉ nói về nghề nói chung.',''],[`Was ist bei der Arbeit ${p[2]} besonders wichtig?`,`Khi làm ở nơi này (${p[1].toLowerCase()}), điều gì đặc biệt quan trọng?`,'Nói 2 điểm, kèm ví dụ về khách, bệnh nhân hoặc đồng nghiệp ở đó.','']]:[]};
+/* Questions about one kind of workplace are no longer asked. Older sessions still show theirs. */
+const isPl=t=>/^Warum möchten Sie gerade .* arbeiten\?$|^Was ist bei der Arbeit .* besonders wichtig\?$/.test(t);
 const cur=()=>S.run&&!S.run.done?S.run.items[S.run.i]:null;
 /* Notes come from two screens at once, so each screen writes its own document and reads merge them field by field */
 const DEV=(()=>{try{return sessionStorage.dev??=uid()}catch{return uid()}})();
@@ -1896,7 +1879,7 @@ const asked=(r,it)=>!!it.asked||used(r,it);
 const marked=x=>!!(x.rate||x.err?.length), nMark=s=>s.items.filter(marked).length||1, nRate=s=>s.items.filter(x=>x.rate).length;
 const words=s=>(s||'').split(/[,;\n]/).map(w=>w.trim()).filter(Boolean);
 const when=t=>new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'numeric',year:'numeric'});
-function startRun(items){if(pend())return ACT.resume();$('#toast').hidden=true;stopAll();S.run={id:uid(),saved:false,at:Date.now(),stud:stud(S.stud)?S.stud:'',beruf:S.beruf,level:S.level,du:S.du,place:place()?.[0]||'',app:S.stud&&curApp()?.id||'',appNew:S.app==='+',i:0,items:items.map(x=>({...x,sie:x.sie||x.q,q:S.du?duOf(x.sie||x.q):x.sie||x.q}))};save();if(tab()!=='interview')location.hash='interview';render();scrollTo(0,0);if(S.du)toDu(S.run)}
+function startRun(items){if(pend())return ACT.resume();$('#toast').hidden=true;stopAll();S.run={id:uid(),saved:false,at:Date.now(),stud:stud(S.stud)?S.stud:'',beruf:S.beruf,level:S.level,du:S.du,place:'',app:S.stud&&curApp()?.id||'',appNew:S.app==='+',i:0,items:items.map(x=>({...x,sie:x.sie||x.q,q:S.du?duOf(x.sie||x.q):x.sie||x.q}))};save();if(tab()!=='interview')location.hash='interview';render();scrollTo(0,0);if(S.du)toDu(S.run)}
 const greet=r=>r.du?'Hallo! Schön, dass du da bist. Bleib ganz entspannt.':'Guten Tag! Schön, dass Sie da sind. Bitte bleiben Sie ganz entspannt.';
 
 /* ---------- Student's words as text, syllables ---------- */
@@ -1928,7 +1911,7 @@ const cvText=s=>str(s?.cv).slice(0,5000);
 const PF=[['name','Name'],['mark','Merkmal','z. B. Abendkurs Dienstag'],['age','Alter'],['edu','Bildung','z. B. Abitur 2024, Zertifikat B1']],PA=[['exp','Erfahrung','Nebenjobs, Praktika, Hilfe zu Hause'],['cv','Lebenslauf','Text hier einfügen'],['intro','Selbstvorstellung auf Deutsch',T('Claude kann sie aus dem Lebenslauf schreiben, bitte danach prüfen.','7 bis 9 kurze Sätze. Sie erscheint als Beispielantwort bei der ersten Frage.')]];
 const profText=(id,A)=>{const s=stud(id)||{},p=[...PF,...PA].filter(f=>!['name','mark','cv','more','intro'].includes(f[0])&&s[f[0]]).map(f=>f[1]+': '+s[f[0]]);if(A?.firm)p.push('Bewerbung bei: '+A.firm);if(A?.why)p.push('Warum dieser Beruf? '+A.why);const cv=cvText(s);if(cv)p.push('Lebenslauf:\n'+cv);return p.length?p.join('\n'):'(chưa có)'};
 async function grade(r,it){
-  const x=await ai.json(`Du bist Ausbilder/in und zugleich Deutschlehrer/in. Vietnamesische Person übt Vorstellungsgespräch, Ausbildung "${job(r.beruf).de}", Niveau ${r.level}${r.place?', Betrieb: '+r.place:''}.
+  const x=await ai.json(`Du bist Ausbilder/in und zugleich Deutschlehrer/in. Vietnamesische Person übt Vorstellungsgespräch, Ausbildung "${job(r.beruf).de}", Niveau ${r.level}.
 Frage: ${it.q}
 Worauf es ankommt: ${it.tip||'-'}
 Antwort (gesprochen, als Text erfasst: Zeichensetzung, Groß-/Kleinschreibung und offensichtliche Hörfehler NICHT als Fehler werten):
@@ -2047,7 +2030,7 @@ let setOpen=false;
 function vHome(){return S.step===3?vSelect():S.step===2?vSetup():vPick()}
 const cards=l=>`<div class="cards">${l.map(card).join('')}</div>`;
 function vPick(){const p=stud(S.stud),A=p?appsNow():[];return `<div class="w main wide"><section class="stack"><div><button class="link" data-go="schueler">‹ ${p?esc(p.name):'Bewerber'}</button></div><p class="soft">Schritt 1${p?`, ${esc(p.name)} ${pid(p)}`:''}</p><h1 class="big">${A.length?bi('Welche Bewerbung?','Luyện cho đơn nào'):bi('Welcher Beruf?','Chọn ngành phỏng vấn')}</h1>
-${A.length?`<div class="appc">${A.map(a=>{const s=sesP(p.id).filter(x=>appOf(x)?.id===a.id);return `<button data-app="${esc(a.id)}" style="--f:${colOf(job(a.beruf))}"><b lang="de">${esc(appJ(a))}</b><span>${esc(appAt(a)||'Betrieb noch offen')}</span><span class="soft">${s.length?(s.length===1?'1 Gespräch':s.length+' Gespräche')+', zuletzt '+when(s[0].at):'Noch kein Gespräch'}${dmy(a.date)?'<br>Interview am '+dmy(a.date):''}</span></button>`}).join('')}</div><h2>${bi('Neue Bewerbung','Đơn mới: chọn ngành')}</h2><p class="soft">Beruf wählen. Die Bewerbung kommt ins Profil, wenn Sie das Gespräch speichern.</p>`:''}</section>
+${A.length?`<div class="appc">${A.map(a=>{const s=sesP(p.id).filter(x=>appOf(x)?.id===a.id);return `<button data-app="${esc(a.id)}" style="--f:${colOf(job(a.beruf))}"><b lang="de">${esc(appJ(a))}</b><span>${esc(appAt(a))}</span><span class="soft">${s.length?(s.length===1?'1 Gespräch':s.length+' Gespräche')+', zuletzt '+when(s[0].at):'Noch kein Gespräch'}${dmy(a.date)?'<br>Interview am '+dmy(a.date):''}</span></button>`}).join('')}</div><h2>${bi('Neue Bewerbung','Đơn mới: chọn ngành')}</h2><p class="soft">Beruf wählen. Die Bewerbung kommt ins Profil, wenn Sie das Gespräch speichern.</p>`:''}</section>
 ${cards([...MAIN.map(job),...jobs.all().map(x=>job(x.id))])}
 <section class="stack"><h2>${bi('Weitere Berufe','Ngành khác')}</h2>${cards(BERUFE.filter(x=>!MAIN.includes(x.id)))}</section>${genForm()}</div>`}
 const pick=(label,k,l,c)=>`<div class="opt" role="group" aria-label="${label}"><h3>${label}</h3><div class="chips">${l.map(x=>`<button data-set="${k}" data-v="${esc(x[0])}" aria-pressed="${String(x[0])===String(c)}">${esc(x[1])}</button>`).join('')}</div></div>`;
@@ -2056,7 +2039,7 @@ function vSetup(){const b=job(S.beruf),A=S.stud?curApp():null,l=studList(),n=S.s
 <div class="hero" style="--f:${colOf(b)}">${propCard(b.id)}<div><h1 class="big" lang="de">${esc(b.de)}</h1><p class="sum">${esc(sname(S.stud))} ${S.stud?`${pid(stud(S.stud))}<br>Gespräch ${n}`:''}</p>${S.stud?`<p class="soft">${A?esc([appAt(A),dmy(A.date)&&'Interview am '+dmy(A.date)].filter(Boolean).join(', ')):appsNow().length?'Neue Bewerbung, sie kommt mit diesem Gespräch ins Profil.':''}</p>`:''}<div><button class="link who" data-act="who">${S.stud?'Anderen Bewerber wählen':'Bewerber wählen'}</button></div></div></div></div>
 <div class="ways"><section><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6l1.500 1.500L8 4.500M3.500 12.500L5 14l3-3M3.500 19L5 20.500l3-3M12 6h9M12 12.500h9M12 19h9"/></svg><h2>${bi('Fragen selbst auswählen','Tự chọn câu hỏi')}</h2><p>Die Fragen für dieses Gespräch einzeln ankreuzen.</p><button class="go" data-act="step3">${bi('Fragen auswählen','Chọn câu')}</button></section>
 <section><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.500c5 0 6 10 11 10H21M3 17h3.500c1.800 0 3-1.300 4-3M13.500 10c1-1.700 2.200-3 4-3H21M18.500 4.500L21 7l-2.500 2.500M18.500 14.500L21 17l-2.500 2.500"/></svg><h2>${bi('Automatisch zusammenstellen','App tự đặt câu hỏi')}</h2><div class="chips" role="group" aria-label="Anzahl Fragen">${[[5,'5 Fragen, ca. 10 Min.'],[10,'10 Fragen, ca. 20 Min.'],[12,'12 Fragen, ca. 25 Min.']].map(x=>`<button data-set="n" data-v="${x[0]}" aria-pressed="${x[0]===+S.n}">${x[1]}</button>`).join('')}</div><button class="go" data-act="start">${bi('Interview starten','Bắt đầu phỏng vấn')}</button></section></div>
-<details id="setd"${setOpen?' open':''}><summary>Einstellungen: ${esc([place()?.[0],S.level,+S.du?'du':'Sie'].filter(Boolean).join(', '))}</summary><section class="setup">${PLACES[b.id]?pick('Art des Betriebs','place',PLACES[b.id].map((x,i)=>[i,x[0]]),S.place[b.id]??0):''}
+<details id="setd"${setOpen?' open':''}><summary>Einstellungen: ${esc([S.level,+S.du?'du':'Sie'].filter(Boolean).join(', '))}</summary><section class="setup">
 <div class="two">${pick('Niveau','level',['A2','B1','B2'].map(x=>[x,x]),S.level)}${pick('Anrede','du',[[0,'Sie'],[1,'du']],+S.du)}</div></section></details>${vwHelp()}
 ${recap(weakNow())}</div>`}
 
@@ -2144,7 +2127,7 @@ const pkh=()=>`<p class="pkh"><svg viewBox="0 0 24 24" aria-hidden="true"><rect 
 /* Every question that fits this field and person, by phase, in the order it is asked */
 function phases(b){const sit=[],oth=[],com=k=>COMMON.map((c,i)=>c.k===k&&{k:'c,'+i,q:ed('c,'+i,c.q)}).filter(x=>x&&x.q),o=j=>owns.all().filter(x=>(x.job||'')===j).map(x=>({k:'o,'+x.id,q:own(x)}));
   [...b.q.map((q,i)=>({k:`b,${i},${b.id}`,q:ed(`b,${i},${b.id}`,q)})).filter(x=>x.q),...o(b.id)].forEach(x=>(isSit(x.q)?sit:oth).push(x));
-  const G=[['start','Einstieg','Mở đầu',com('start')],['motiv','Motivation','Động lực',[...com('motiv'),...placeQ().map((q,i)=>({k:'p,'+i,q}))]],['visum','Deutschland und Visum','Nước Đức và visa',com('visum')],['person','Person und Lebenslauf','Bản thân và CV',[...(stud(S.stud)?.cvq||[]).map((x,i)=>({k:'v,'+i,q:x.x})),...com('person'),...o('')]],['fach','Fachfragen','Câu hỏi về nghề',oth],['sit','Situationen','Tình huống',sit],['redo','Noch einmal fragen','Câu cần hỏi lại',[]],['end','Abschluss','Kết thúc',com('end')]];
+  const G=[['start','Einstieg','Mở đầu',com('start')],['motiv','Motivation','Động lực',com('motiv')],['visum','Deutschland und Visum','Nước Đức và visa',com('visum')],['person','Person und Lebenslauf','Bản thân và CV',[...(stud(S.stud)?.cvq||[]).map((x,i)=>({k:'v,'+i,q:x.x})),...com('person'),...o('')]],['fach','Fachfragen','Câu hỏi về nghề',oth],['sit','Situationen','Tình huống',sit],['redo','Noch einmal fragen','Câu cần hỏi lại',[]],['end','Abschluss','Kết thúc',com('end')]];
   const all=G.flatMap(g=>g[3]);weakNow().forEach((w,i)=>{const x=all.find(x=>x.q[0]===(w.sie||w.q));if(x)x.weak=true;else G[6][3].push({k:'r,'+i,q:[w.sie||w.q,w.vi,w.tip,w.a,w.kw,w.pts],weak:true})});return G.filter(g=>g[3].length)}
 const selKey=()=>[S.stud,S.beruf,curApp()?.id||'',lastS()?.id||''].join(), selRows=()=>phases(job(S.beruf)).flatMap(g=>g[3]).filter(x=>S.sel.includes(x.k));
 function selFill(){const n=+S.n,G=phases(job(S.beruf)),c=n<8?{motiv:1,fach:1,sit:1}:n<12?{motiv:2,visum:1,person:1,fach:2,sit:2}:{motiv:2,visum:1,person:2,fach:3,sit:2};c.start=c.end=1;
@@ -2224,7 +2207,7 @@ const qList=s=>s.items.length?`<div class="stack"><h3>${bi('Fragen und Fehler','
 let openLog='';
 /* Marks of one session: a coloured bar, always with its numbers */
 function resBar(s){if(!s.items.length)return '<span class="soft">Keine Fragen erfasst</span>';const p=[...RATE.map(k=>[k[0],k[1].toLowerCase(),s.items.filter(x=>x.rate===k[0]).length]),['n','nicht bewertet',s.items.filter(x=>!x.rate).length]].filter(x=>x[2]);return `<div class="res"><div class="rb" aria-hidden="true">${p.map(x=>`<i class="${x[0]}" style="flex:${x[2]}"></i>`).join('')}</div><span>${p.map(x=>`<span class="rn ${x[0]}">${x[2]} ${x[1]}</span>`).join(' ')}</span></div>`}
-function logTable(l){return `<section class="stack">${l.length?`<div class="scroll"><table id="log" aria-label="Protokoll"><thead><tr>${[['Nr.','Buổi'],['Datum','Ngày'],['Beruf','Ngành'],['Ergebnis','Kết quả'],['Wichtigster Punkt','Điểm chính cần sửa'],['Hausaufgabe','Bài về nhà']].map(x=>`<th>${bi(x[0],x[1])}</th>`).join('')}<th></th></tr></thead><tbody>${[...l].sort((a,b)=>b.at-a.at).map(s=>`<tr${doneId===s.id?' class="fl"':''}><td><button class="link nr" data-log="${esc(s.id)}" aria-expanded="${openLog===s.id}" aria-label="Gespräch ${sNo(s)}, Details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>${sNo(s)}</button></td><td>${when(s.at)}</td><td lang="de">${(x=>esc(x?appL(x,appsOf(stud(s.stud))):bn(s)))(appOf(s))}</td><td>${resBar(s)}</td><td>${esc(mainPt(s))}</td><td>${s.c?.next?.trim()?hwBox(s):''}</td><td class="dc">${trash(`data-del="${esc(s.id)}"`,'Gespräch löschen: Nr. '+sNo(s))}</td></tr>${openLog===s.id?`<tr class="det"><td colspan="7"><div class="stack"><p class="meta">${[s.sec&&"<b>Dauer:</b> "+mins(s),heardStr(s)!=="–"&&"<b>Ohne Hilfe verstanden:</b> "+heardStr(s)].filter(Boolean).join(" &nbsp; ")}</p>${s.c?.next?.trim()?`<div class="sj">${hwBox(s).replace("<span>","<span>Hausaufgabe: ")}</div>`:""}${s.place?`<p><b>Betrieb:</b> ${esc(s.place)}</p>`:''}${s.c?.own?.trim()?`<div class="better"><h3>${bi('Meine Einschätzung','Đánh giá của bạn')}</h3><p style="white-space:pre-line">${esc(s.c.own)}</p></div>`:''}${secHTML(s)}${qList(s)}<div class="row"><button data-share="${esc(s.id)}">${bi('Teilen','Xem trước và gửi')}</button><button data-re="${esc(s.id)}">${bi('Bearbeiten','Sửa nhận xét')}</button><button class="link" data-del="${esc(s.id)}">Löschen (xóa buổi này)</button></div></div></td></tr>`:''}`).join('')}</tbody></table></div>`:'<p>Noch keine Gespräche.</p>'}</section>`}
+function logTable(l){return `<section class="stack">${l.length?`<div class="scroll"><table id="log" aria-label="Protokoll"><thead><tr>${[['Nr.','Buổi'],['Datum','Ngày'],['Beruf','Ngành'],['Ergebnis','Kết quả'],['Wichtigster Punkt','Điểm chính cần sửa'],['Hausaufgabe','Bài về nhà']].map(x=>`<th>${bi(x[0],x[1])}</th>`).join('')}<th></th></tr></thead><tbody>${[...l].sort((a,b)=>b.at-a.at).map(s=>`<tr${doneId===s.id?' class="fl"':''}><td><button class="link nr" data-log="${esc(s.id)}" aria-expanded="${openLog===s.id}" aria-label="Gespräch ${sNo(s)}, Details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>${sNo(s)}</button></td><td>${when(s.at)}</td><td lang="de">${(x=>esc(x?appL(x,appsOf(stud(s.stud))):bn(s)))(appOf(s))}</td><td>${resBar(s)}</td><td>${esc(mainPt(s))}</td><td>${s.c?.next?.trim()?hwBox(s):''}</td><td class="dc">${trash(`data-del="${esc(s.id)}"`,'Gespräch löschen: Nr. '+sNo(s))}</td></tr>${openLog===s.id?`<tr class="det"><td colspan="7"><div class="stack"><p class="meta">${[s.sec&&"<b>Dauer:</b> "+mins(s),heardStr(s)!=="–"&&"<b>Ohne Hilfe verstanden:</b> "+heardStr(s)].filter(Boolean).join(" &nbsp; ")}</p>${s.c?.next?.trim()?`<div class="sj">${hwBox(s).replace("<span>","<span>Hausaufgabe: ")}</div>`:""}${s.c?.own?.trim()?`<div class="better"><h3>${bi('Meine Einschätzung','Đánh giá của bạn')}</h3><p style="white-space:pre-line">${esc(s.c.own)}</p></div>`:''}${secHTML(s)}${qList(s)}<div class="row"><button data-share="${esc(s.id)}">${bi('Teilen','Xem trước và gửi')}</button><button data-re="${esc(s.id)}">${bi('Bearbeiten','Sửa nhận xét')}</button><button class="link" data-del="${esc(s.id)}">Löschen (xóa buổi này)</button></div></div></td></tr>`:''}`).join('')}</tbody></table></div>`:'<p>Noch keine Gespräche.</p>'}</section>`}
 /* ---------- Report as text and PDF ---------- */
 const secs=s=>SEC.filter(k=>s.c?.[k[0]]?.trim());
 function text(s){return [`Feedback: ${s.de}, Gespräch ${sNo(s)}, ${when(s.at)}`,...secs(s).map(k=>`${k[1]} (${k[2]})\n${s.c[k[0]].trim()}`)].join('\n\n')}
@@ -2299,20 +2282,19 @@ function finish(){const r=S.run;fbT='b';stopAll();/* the open question counts on
 function next(){const r=S.run;stopAll();cur().asked=true;r.qat=Date.now();if(r.i+1>=r.items.length)return finish();r.i++;save();render();scrollTo(0,0)}
 let nachBusy=false;
 async function nachfrage(b){if(nachBusy)return;nachBusy=true;const nf=b.dataset.nf;b.disabled=true;await recStop();const r=S.run,it=cur();keep($('#ans').value);let f=nf?NACHFRAGEN[+nf]:null;
-  if(!f&&it.ans?.trim()&&await waitAI()){note('Claude überlegt eine Nachfrage.');try{const x=await ai.json(`Vorstellungsgespräch, Ausbildung "${job(r.beruf).de}", Niveau ${r.level}${r.place?', Betrieb: '+r.place:''}. Keine heiklen Fragen (Abbrüche, Lücken, Familie, Bleibeabsicht). Frage: ${it.q}\nAntwort der Person: """${it.ans}"""\nStelle EINE kurze, natürliche Nachfrage (${r.du?'du':'Sie'}-Form, einfach formuliert), die sich auf ein konkretes Detail der Antwort bezieht. Nur JSON: {"q":"Nachfrage","vi":"dịch tiếng Việt"}`);if(str(x?.q))f=[str(x.q),str(x.vi)]}catch{}}
+  if(!f&&it.ans?.trim()&&await waitAI()){note('Claude überlegt eine Nachfrage.');try{const x=await ai.json(`Vorstellungsgespräch, Ausbildung "${job(r.beruf).de}", Niveau ${r.level}. Keine heiklen Fragen (Abbrüche, Lücken, Familie, Bleibeabsicht). Frage: ${it.q}\nAntwort der Person: """${it.ans}"""\nStelle EINE kurze, natürliche Nachfrage (${r.du?'du':'Sie'}-Form, einfach formuliert), die sich auf ein konkretes Detail der Antwort bezieht. Nur JSON: {"q":"Nachfrage","vi":"dịch tiếng Việt"}`);if(str(x?.q))f=[str(x.q),str(x.vi)]}catch{}}
   nachBusy=false;if(S.run!==r||cur()!==it)return;
   if(!f){const had=r.items.map(x=>x.sie||x.q);f=shuf(NACHFRAGEN.filter(n=>!had.includes(n[0])))[0]||NACHFRAGEN[0]}
   if(!it.st){if(it.ans?.trim())queueGrade(r,it);else it.st='none'}
   r.items.splice(r.i+1,0,{id:uid(),main:it.id,q:r.du?duOf(f[0]):f[0],sie:f[0],vi:f[1],tip:'Câu hỏi thêm: trả lời cụ thể, 1 đến 3 câu.',a:''});next()}
 const readPf=raw=>{const s={...(stud(S.stud)||{id:uid()})},old=appsOf(stud(S.stud));[...PF,...PA].forEach(x=>s[x[0]]=$('#p-'+x[0]).value.trim());
-  const l=[...document.querySelectorAll('.app')].map(e=>{const f=k=>document.querySelector(`[data-af=${k}][data-of="${CSS.escape(e.dataset.aid)}"]`),g=k=>f(k)?.value.trim()||'',o=old.find(a=>a.id===e.dataset.aid)||{id:e.dataset.aid},b=f('beruf').disabled?o.beruf:g('beruf');return {...o,beruf:b,de:b===o.beruf?o.de||'':b?job(b).de:'',place:g('place'),firm:g('firm'),why:g('why'),date:g('date')}}).filter(a=>raw||a.beruf||a.firm||a.why||a.date);
+  const l=[...document.querySelectorAll('.app')].map(e=>{const f=k=>document.querySelector(`[data-af=${k}][data-of="${CSS.escape(e.dataset.aid)}"]`),g=k=>f(k)?.value.trim()||'',o=old.find(a=>a.id===e.dataset.aid)||{id:e.dataset.aid},b=f('beruf').disabled?o.beruf:g('beruf');return {...o,beruf:b,de:b===o.beruf?o.de||'':b?job(b).de:'',place:b===o.beruf?o.place||'':'',firm:g('firm'),why:g('why'),date:g('date')}}).filter(a=>raw||a.beruf||a.firm||a.why||a.date);
   if(raw||s.apps||!appEq(l,old))s.apps=l;return s};
 const appEq=(a,b)=>{const f=l=>JSON.stringify(l.map(x=>['id','beruf','place','firm','why','date'].map(k=>x[k]||'')));return f(a)===f(b)};
-const placeOpts=(b,v)=>{const l=(PLACES[b]||[]).map(x=>x[0]);if(v&&!l.includes(v))l.push(v);return '<option value="">Noch offen</option>'+l.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')};
-/* The first application's field and workplace stand at the top of the form, those of further ones in their own row */
+/* The first application's field stands at the top of the form, those of further ones in their own row */
 const appN=a=>sessions.all().filter(s=>S.stud&&s.stud===S.stud&&appOf(s)?.id===a.id).length;
-function appB(a){const n=appN(a),known=job(a.beruf).id===a.beruf,of=`data-of="${esc(a.id)}"`;return `<label>${bi('Beruf','Ngành')}<select data-af="beruf" ${of}${n?' disabled':''}><option value="">Noch offen</option>${a.beruf&&!known?`<option value="${esc(a.beruf)}" selected>${esc(a.de)}</option>`:''}${allJobs().map(x=>`<option value="${esc(x.id)}"${x.id===a.beruf?' selected':''}>${esc(jn(x))}</option>`).join('')}</select>${n?'<small class="soft">Steht fest, weil es schon Gespräche gibt.</small>':''}</label><label>${bi('Art des Betriebs','Loại nơi làm')}<select data-af="place" ${of}>${placeOpts(a.beruf,a.place)}</select></label>`}
-function appRow(a,first){const n=a.id?appN(a):0,of=`data-of="${esc(a.id)}"`;return `<fieldset class="app" data-aid="${esc(a.id)}" style="--f:${a.beruf&&job(a.beruf).id===a.beruf?colOf(job(a.beruf)):'var(--line)'}"><legend class="vh">Bewerbung</legend><div class="foot m1"><h3>${first===true?`1. Bewerbung: <span id="ap1">${esc(a.beruf?appJ(a):'Beruf noch offen')}</span> <small class="soft">Beruf und Art stehen oben.</small>`:'Weitere Bewerbung'}</h3>${trash(`data-delapp="${esc(a.id)}"`,'Bewerbung löschen')}</div><div class="fields">${first===true?'':appB(a)}<label>${bi('Name und Ort','Tên và địa điểm nơi ứng tuyển')}<input data-af="firm" ${of} maxlength="300" autocomplete="off" placeholder="z. B. Hotel Adler, Bonn" value="${esc(a.firm)}"></label><label>${bi('Interview am','Ngày phỏng vấn thật')}<input type="date" data-af="date" ${of} value="${esc(a.date)}"></label></div>
+function appB(a){const n=appN(a),known=job(a.beruf).id===a.beruf,of=`data-of="${esc(a.id)}"`;return `<label>${bi('Beruf','Ngành')}<select data-af="beruf" ${of}${n?' disabled':''}><option value="">Noch offen</option>${a.beruf&&!known?`<option value="${esc(a.beruf)}" selected>${esc(a.de)}</option>`:''}${allJobs().map(x=>`<option value="${esc(x.id)}"${x.id===a.beruf?' selected':''}>${esc(jn(x))}</option>`).join('')}</select>${n?'<small class="soft">Steht fest, weil es schon Gespräche gibt.</small>':''}</label>`}
+function appRow(a,first){const n=a.id?appN(a):0,of=`data-of="${esc(a.id)}"`;return `<fieldset class="app" data-aid="${esc(a.id)}" style="--f:${a.beruf&&job(a.beruf).id===a.beruf?colOf(job(a.beruf)):'var(--line)'}"><legend class="vh">Bewerbung</legend><div class="foot m1"><h3>${first===true?`1. Bewerbung: <span id="ap1">${esc(a.beruf?appJ(a):'Beruf noch offen')}</span> <small class="soft">Der Beruf steht oben.</small>`:'Weitere Bewerbung'}</h3>${trash(`data-delapp="${esc(a.id)}"`,'Bewerbung löschen')}</div><div class="fields">${first===true?'':appB(a)}<label>${bi('Name und Ort','Tên và địa điểm nơi ứng tuyển')}<input data-af="firm" ${of} maxlength="300" autocomplete="off" placeholder="z. B. Hotel Adler, Bonn" value="${esc(a.firm)}"></label><label>${bi('Interview am','Ngày phỏng vấn thật')}<input type="date" data-af="date" ${of} value="${esc(a.date)}"></label></div>
 <label>${bi('Warum dieser Beruf?','Lý do chọn nghề')}<textarea data-af="why" ${of} maxlength="3000" rows="2">${esc(a.why)}</textarea></label>${n?`<p class="soft m1">${n===1?'1 Gespräch bleibt':n+' Gespräche bleiben'} beim Löschen im Protokoll.</p>`:''}</fieldset>`}
 /* What has been typed so far, when the form has to be drawn again */
 let pfD=null,pfO={};
@@ -2381,7 +2363,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)
   else if(d.next){S.stud=d.next;ACT.train()}
   else if(d.last){const z=sessions.get(d.last);if(z){S.stud=z.stud;S.add=false;S.ptab='p';openLog=z.id;fApp='';pfO={};save();render();const e=document.querySelector(`[data-log="${CSS.escape(z.id)}"]`);e?.closest('tr').scrollIntoView({block:'start'});e?.focus({preventScroll:true})}}
   else if(d.st){fApp='';pfO={};S.stud=d.st;S.add=false;S.ptab='u';save();render();scrollTo(0,0)}
-  else if(d.set){const k=d.set,v=d.v;if(k==='place')S.place={...S.place,[S.beruf]:+v};else if(k==='stud'){S.stud=v;S.add=false}else S[k]=k==='level'?v:k==='du'?v==='1':+v;save();const y=scrollY;render();scrollTo(0,y);document.querySelector(`[data-set="${k}"][data-v="${CSS.escape(v)}"]`)?.focus({preventScroll:true})}
+  else if(d.set){const k=d.set,v=d.v;if(k==='stud'){S.stud=v;S.add=false}else S[k]=k==='level'?v:k==='du'?v==='1':+v;save();const y=scrollY;render();scrollTo(0,y);document.querySelector(`[data-set="${k}"][data-v="${CSS.escape(v)}"]`)?.focus({preventScroll:true})}
   else if(d.rt!==undefined)setRt(d.rt);
   else if(d.vw!==undefined)vwTap(d.vw);
   else if(d.mr)tap(d.id,'rate',d.mr);
@@ -2422,9 +2404,9 @@ app.addEventListener('change',e=>{const t=e.target,d=t.dataset;
   if(t.id==='asgs'){const r=S.run;r.asg=t.value==='+'?'+':1;if(t.value!=='+'){r.stud=t.value;r.app='';S.stud=r.stud;record(r)}save();const y=scrollY;render();scrollTo(0,y);(t.value==='+'?$('#asgn'):$('#asgs'))?.focus({preventScroll:true});return}
   if(t.id==='fjob'){fJob=t.value;return listFilter()}
   if(t.id==='pickfor'){S.stud=t.value;S.app='';return save()}
-  if(d.af==='beruf'){const e=document.querySelector(`.app[data-aid="${CSS.escape(d.of)}"]`);document.querySelector(`[data-af=place][data-of="${CSS.escape(d.of)}"]`).innerHTML=placeOpts(t.value,'');if(!t.closest('.app'))$('#ap1').textContent=t.value?jn(job(t.value)):'Beruf noch offen';e.style.setProperty('--f',t.value?colOf(job(t.value)):'var(--line)');return}if(d.af)return;
+  if(d.af==='beruf'){const e=document.querySelector(`.app[data-aid="${CSS.escape(d.of)}"]`);if(!t.closest('.app'))$('#ap1').textContent=t.value?jn(job(t.value)):'Beruf noch offen';e.style.setProperty('--f',t.value?colOf(job(t.value)):'var(--line)');return}if(d.af)return;
   if(t.id==='bjob'){S.beruf=t.value;S.app='';save();return render()}
-  if(d.hw){const s=sessions.get(d.hw);if(s)sessions.put({...s,hw:t.checked});const sp=t.nextElementSibling;if(sp)sp.textContent=t.checked?'Gemacht':'Offen';return}if(t.id==='place'){S.place={...S.place,[S.beruf]:+t.value};save();return}if(t.id==='du')S.du=t.value==='1';if(t.id==='level')S.level=t.value;if(t.id==='n')S.n=+t.value;save()});
+  if(d.hw){const s=sessions.get(d.hw);if(s)sessions.put({...s,hw:t.checked});const sp=t.nextElementSibling;if(sp)sp.textContent=t.checked?'Gemacht':'Offen';return}if(t.id==='du')S.du=t.value==='1';if(t.id==='level')S.level=t.value;if(t.id==='n')S.n=+t.value;save()});
 app.addEventListener('submit',e=>{e.preventDefault();const f=e.target.id;
   if(f==='asg'){asgNew();const y=scrollY;render();scrollTo(0,y);return}
   if(f==='gen'){const v=$('#genname').value.trim();v?genJob(v):note('Bitte zuerst einen Beruf eingeben.')}
